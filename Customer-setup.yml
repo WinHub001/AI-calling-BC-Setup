@@ -1,0 +1,179 @@
+name: Customer-setup
+description: Test recording
+telemetryId: 7936d2ed-015f-4ce8-be80-5c8690b4779b
+start:
+  profile: ORDER PROCESSOR
+steps:
+  - type: navigate
+    target:
+      - page: Order Processor Role Center
+      - action: Customers
+    description: Navigate to <caption>Customers</caption>
+  - type: page-shown
+    source:
+      page: Customer List
+    modal: false
+    runtimeId: b1kq
+    description: Page <caption>Customers</caption> was shown.
+  - type: set-current-row
+    target:
+      - page: Customer List
+        runtimeRef: b1kq
+      - repeater: Control1
+    targetRecord:
+      relative: 6
+    description: Set current row in <caption>Control1</caption>
+  - type: invoke
+    target:
+      - page: Customer List
+        runtimeRef: b1kq
+      - repeater: Control1
+    invokeType: Edit
+    parameters:
+      AlwaysCommit: false
+    description: Invoke row on <caption>Control1</caption>
+  - type: page-shown
+    source:
+      page: Customer Card
+    modal: false
+    runtimeId: b1v9
+    description: Page <caption>Customer Card</caption> was shown.
+  - type: input
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: Phone No.
+    description: Input <value>"+65" &amp; Text(RandBetween(10000000,
+      99999999))</value> into <caption>Phone No.</caption>
+    value: ="+65" & Text(RandBetween(10000000, 99999999))
+  - type: focus
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: E-Mail
+    description: Focus <caption>Email</caption>
+  - type: input
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: E-Mail
+    description: "Input <value>Lower(\r
+
+      \    Concatenate(\r
+
+      \        \"user\",\r
+
+      \        Text(RandBetween(1000, 9999)),\r
+
+      \        \"@example.com\"\r
+
+      \    )\r
+
+      )</value> into <caption>Email</caption>"
+    value: "=Lower(\r
+
+      \    Concatenate(\r
+
+      \        \"user\",\r
+
+      \        Text(RandBetween(1000, 9999)),\r
+
+      \        \"@example.com\"\r
+
+      \    )\r
+
+      )"
+  - type: focus
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: ContactName
+    description: Focus <caption>Contact Name</caption>
+  - type: input
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: AI Call Consent
+    description: Input <value>true</value> into <caption>AI Call Consent</caption>
+    value: true
+  - type: input
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: AI Agent Name
+    description: Input <value>AI Agent</value> into <caption>AI Agent Name</caption>
+    value: AI Agent
+  - type: focus
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: Account Manager Phone
+    description: Focus <caption>Account Manager Phone</caption>
+  - type: input
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: Account Manager Phone
+    description: Input <value>"+65" &amp; Text(RandBetween(10000000,
+      99999999))</value> into <caption>Account Manager Phone</caption>
+    value: ="+65" & Text(RandBetween(10000000, 99999999))
+  - type: focus
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: Account Manager Name
+    description: Focus <caption>Account Manager Name</caption>
+  - type: input
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: Account Manager Name
+    value: Account Manager
+    description: Input <value>Account Manager</value> into <caption>Account Manager
+      Name</caption>
+  - type: focus
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: AI Voice
+    description: Focus <caption>AI Voice</caption>
+  - type: input
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: AI Voice
+    value: Male
+    description: Input <value>Male</value> into <caption>AI Voice</caption>
+  - type: focus
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: AI Language
+    description: Focus <caption>AI Language</caption>
+  - type: input
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+      - field: AI Language
+    value: English
+    description: Input <value>English</value> into <caption>AI Language</caption>
+  - type: close-page
+    target:
+      - page: Customer Card
+        runtimeRef: b1v9
+    description: Close page <caption>Customer Card</caption>
+  - type: page-closed
+    source:
+      page: Customer Card
+    runtimeId: b1v9
+    description: Page <caption>Customer Card</caption> was closed.
+  - type: close-page
+    target:
+      - page: Customer List
+        runtimeRef: b1kq
+    description: Close page <caption>Customers</caption>
+  - type: page-closed
+    source:
+      page: Customer List
+    runtimeId: b1kq
+    description: Page <caption>Customers</caption> was closed.

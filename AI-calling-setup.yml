@@ -1,0 +1,92 @@
+name: AI-calling-setup
+description: Test recording
+telemetryId: 82c0d5f3-70a2-40bf-99fc-6291e5d4871a
+start:
+  profile: ORDER PROCESSOR
+steps:
+  - type: navigate
+    target:
+      - page: AI Flow Setup
+    description: Navigate to AI Calling Agent Setup
+  - type: page-shown
+    source:
+      page: AI Flow Setup
+    modal: false
+    runtimeId: b56
+    description: Page <caption>AI Calling Agent Setup</caption> was shown.
+  - type: input
+    target:
+      - page: AI Flow Setup
+        runtimeRef: b56
+      - field: API Key
+    value: app-a7f2b3b4-6e15-4a1a-bc50-a4543f9452d5
+    description: Input <value>app-a7f2b3b4-6e15-4a1a-bc50-a4543f9452d5</value> into
+      <caption>API Key</caption>
+  - type: focus
+    target:
+      - page: AI Flow Setup
+        runtimeRef: b56
+      - field: Workflow API URL
+    description: Focus <caption>Workflow API URL</caption>
+  - type: input
+    target:
+      - page: AI Flow Setup
+        runtimeRef: b56
+      - field: Workflow API URL
+    value: https://workflow-api-620244451064.asia-southeast1.run.app/api/workflows/execute
+    description: Input
+      <value>https://workflow-api-620244451064.asia-southeast1.run.app/api/workflows/execute</value>
+      into <caption>Workflow API URL</caption>
+  - type: focus
+    target:
+      - page: AI Flow Setup
+        runtimeRef: b56
+      - field: Tenant ID
+    description: Focus <caption>Tenant ID</caption>
+  - type: input
+    target:
+      - page: AI Flow Setup
+        runtimeRef: b56
+      - field: Tenant ID
+    value: 868fc3c9-95e0-41bf-93b8-ecbd9cdb5baf
+    description: Input <value>868fc3c9-95e0-41bf-93b8-ecbd9cdb5baf</value> into
+      <caption>Tenant ID</caption>
+  - type: focus
+    target:
+      - page: AI Flow Setup
+        runtimeRef: b56
+      - field: Default Workflow ID
+    description: Focus <caption>Default Workflow ID</caption>
+  - type: input
+    target:
+      - page: AI Flow Setup
+        runtimeRef: b56
+      - field: Default Workflow ID
+    value: winspire-voice-agent-change-61955c
+    description: Input <value>winspire-voice-agent-change-61955c</value> into
+      <caption>Default Workflow ID</caption>
+  - type: focus
+    target:
+      - page: AI Flow Setup
+        runtimeRef: b56
+      - field: Webhook URL
+    description: Focus <caption>Webhook URL</caption>
+  - type: input
+    target:
+      - page: AI Flow Setup
+        runtimeRef: b56
+      - field: Webhook URL
+    value: https://webhook.site/80bbf8de-e259-4a56-8005-af272e81c262
+    description: Input
+      <value>https://webhook.site/80bbf8de-e259-4a56-8005-af272e81c262</value>
+      into <caption>Webhook URL</caption>
+  - type: close-page
+    target:
+      - page: AI Flow Setup
+        runtimeRef: b56
+    description: Close page <caption>AI Calling Agent Setup</caption>
+  - type: page-closed
+    source:
+      page: AI Flow Setup
+    runtimeId: b56
+    description: Page <caption>AI Calling Agent Setup</caption> was closed.
